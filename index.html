@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnEasy AI | Smart Study Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f8fafc;
+            color: #172033;
+        }
+
+        .navbar {
+            height: 75px;
+            padding: 0 8%;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8edf4;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #173b72;
+        }
+
+        .logo span {
+            color: #3478db;
+        }
+
+        .nav-label {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .hero {
+            padding: 100px 20px 95px;
+            text-align: center;
+            background: linear-gradient(135deg, #edf5ff, #f8fbff, #eef4ff);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #e0edff;
+            color: #245ba5;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.15;
+            color: #142b4e;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #3478db;
+        }
+
+        .hero p {
+            max-width: 660px;
+            margin: auto;
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .section {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 30px;
+            color: #17345d;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 38px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 24px;
+            border: 1px solid #e6edf6;
+            border-radius: 14px;
+            text-align: left;
+            box-shadow: 0 5px 20px rgba(30, 60, 100, .04);
+            transition: .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(30, 60, 100, .09);
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-bottom: 17px;
+        }
+
+        .card h3 {
+            color: #1d3b65;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #718096;
+        }
+
+        .info {
+            padding: 55px 20px;
+            background: #edf4fd;
+            text-align: center;
+        }
+
+        .info h2 {
+            color: #17345d;
+            margin-bottom: 12px;
+        }
+
+        .info p {
+            color: #64748b;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .footer {
+            padding: 25px 15px;
+            text-align: center;
+            background: #122744;
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        #root {
+            position: relative;
+            z-index: 999;
+        }
+
+        @media(max-width: 750px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 75px 20px;
+            }
+
+            .section {
+                padding: 55px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🎓 LearnEasy <span>AI</span></div>
+        <div class="nav-label">Smart Study Assistant</div>
+    </nav>
+
+    <section class="hero">
+        <div class="tag">✦ AI-Powered Learning Assistant</div>
+
+        <h1>
+            Make Learning<br>
+            <span>Simple & Smarter.</span>
+        </h1>
+
+        <p>
+            Understand complex academic topics with simple explanations,
+            programming examples, important notes and exam-focused
+            practice questions — all with the help of AI.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>Learn Better with LearnEasy AI</h2>
+
+        <p class="subtitle">
+            Everything you need to make studying easier.
+        </p>
+
+        <div class="features">
+
+            <div class="card">
+                <div class="icon">📚</div>
+                <h3>Simple Explanations</h3>
+                <p>
+                    Convert difficult academic concepts into
+                    easy-to-understand explanations.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">💻</div>
+                <h3>Programming Assistance</h3>
+                <p>
+                    Understand programming concepts through
+                    simple code examples and explanations.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🎯</div>
+                <h3>Exam Preparation</h3>
+                <p>
+                    Prepare with important key points,
+                    quick revision notes and practice MCQs.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="info">
+        <h2>Your Personal Study Companion</h2>
+        <p>
+            Whether you are learning a new programming language
+            or preparing for college examinations, LearnEasy AI
+            helps you understand topics one step at a time.
+            Start a conversation using the AI chat button
+            at the bottom-right corner.
+        </p>
+    </section>
+
+    <footer class="footer">
+        <p><strong>LearnEasy AI – Smart Study Assistant</strong></p>
+        <p>Powered by IBM watsonx Orchestrate</p>
+        <p>© 2026 LearnEasy AI. All rights reserved.</p>
+    </footer>
+
+    <div id="root"></div>
+
+    <script>
+        window.wxOConfiguration = {
+            orchestrationID: "d4adf8e00892476eab9d510c3d9bf464_4bd7f2b3-cbfe-4e6b-bb7e-b78bdeafdb25",
+            hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+            rootElementID: "root",
+            deploymentPlatform: "ibmcloud",
+            crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/d4adf8e00892476eab9d510c3d9bf464:4bd7f2b3-cbfe-4e6b-bb7e-b78bdeafdb25::",
+            chatOptions: {
+                agentId: "9d6933ed-69e3-4ca1-9cc9-9c33e6d63d7e"
+            }
+        };
+
+        const script = document.createElement("script");
+
+        script.src =
+            `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+
+        script.onload = function () {
+            wxoLoader.init();
+        };
+
+        document.head.appendChild(script);
+    </script>
+
+</body>
+
+</html>
