@@ -1,137 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>LearnEasy AI | Smart Study Assistant</title>
-
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hero: linear-gradient(135deg, #edf5ff, #f8fbff, #eef4ff);
+            --bg-info: #edf4fd;
+            --text-primary: #142b4e;
+            --text-secondary: #64748b;
+            --border-color: #e6edf6;
+            --accent: #3478db;
+            --accent-hover: #2563eb;
+            --tag-bg: #e0edff;
+            --tag-text: #245ba5;
         }
+
+        body.dark-mode {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hero: linear-gradient(135deg, #0f172a, #172554, #0f172a);
+            --bg-info: #162033;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --tag-bg: #1e3a8a;
+            --tag-text: #93c5fd;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: "Segoe UI", Arial, sans-serif;
-            background: #f8fafc;
-            color: #172033;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            transition: background 0.25s ease, color 0.25s ease;
         }
 
         .navbar {
-            height: 75px;
-            padding: 0 8%;
-            background: white;
+            min-height: 75px;
+            padding: 12px 8%;
+            background: var(--bg-card);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #e8edf4;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .logo {
-            font-size: 23px;
-            font-weight: 800;
-            color: #173b72;
-        }
+        .logo { font-size: 23px; font-weight: 800; color: var(--text-primary); }
+        .logo span { color: var(--accent); }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        .nav-label { font-size: 14px; color: var(--text-secondary); }
 
-        .logo span {
-            color: #3478db;
-        }
-
-        .nav-label {
+        #theme-toggle {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
             font-size: 14px;
-            color: #64748b;
+            font-weight: 600;
         }
+        #theme-toggle:hover { border-color: var(--accent); }
 
         .hero {
-            padding: 90px 20px 85px;
+            padding: 85px 20px 80px;
             text-align: center;
-            background: linear-gradient(135deg, #edf5ff, #f8fbff, #eef4ff);
+            background: var(--bg-hero);
         }
-
         .tag {
             display: inline-block;
             padding: 8px 16px;
-            background: #e0edff;
-            color: #245ba5;
+            background: var(--tag-bg);
+            color: var(--tag-text);
             border-radius: 30px;
             font-size: 13px;
             font-weight: 600;
-            margin-bottom: 25px;
-        }
-
-        .hero h1 {
-            font-size: clamp(36px, 5vw, 58px);
-            line-height: 1.15;
-            color: #142b4e;
             margin-bottom: 22px;
         }
-
-        .hero h1 span {
-            color: #3478db;
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            line-height: 1.15;
+            color: var(--text-primary);
+            margin-bottom: 20px;
         }
-
+        .hero h1 span { color: var(--accent); }
         .hero p {
             max-width: 660px;
             margin: auto;
-            color: #64748b;
+            color: var(--text-secondary);
             font-size: 17px;
             line-height: 1.8;
         }
-
-        .ai-btn-wrapper {
-            margin-top: 32px;
-        }
-
-        #toggle-ai-btn {
-            background: #3478db;
+        .ai-btn-wrapper { margin-top: 30px; }
+        #open-ai-btn {
+            background: var(--accent);
             color: white;
             border: none;
-            padding: 15px 30px;
+            padding: 16px 34px;
             font-size: 16px;
             font-weight: 600;
             border-radius: 30px;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(52, 120, 219, 0.3);
+            box-shadow: 0 8px 25px rgba(52, 120, 219, 0.35);
             transition: all 0.2s ease;
         }
+        #open-ai-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
-        #toggle-ai-btn:hover {
-            background: #2563eb;
+        .quick-prompts {
+            margin-top: 34px;
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .quick-prompts-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .prompt-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .chip {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            border-radius: 24px;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .chip:hover {
+            border-color: var(--accent);
+            color: var(--accent);
             transform: translateY(-2px);
         }
 
-              #custom-chat-box {
+        #fullscreen-wrapper {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: white;
-            z-index: 9998;
-            overflow: hidden;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 9999;
+            flex-direction: column;
         }
+        .chat-topbar {
+            min-height: 58px;
+            background: #122744;
+            color: white;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .chat-topbar-title {
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #close-ai-btn {
+            background: rgba(255,255,255,.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #close-ai-btn:hover { background: #ef4444; border-color: #ef4444; }
+        #custom-chat-box { width: 100%; height: calc(100% - 58px); background: #fff; }
 
-
-        .section {
-            padding: 75px 8%;
+        #toast {
+            visibility: hidden;
+            min-width: 260px;
+            background: #1e293b;
+            color: #fff;
             text-align: center;
+            border-radius: 30px;
+            padding: 12px 22px;
+            position: fixed;
+            z-index: 10000;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
+            font-size: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.25);
+        }
+        #toast.show { visibility: visible; animation: fadein .3s, fadeout .3s 3.2s; }
+        @keyframes fadein {
+            from { bottom: 10px; opacity: 0; }
+            to { bottom: 28px; opacity: 1; }
+        }
+        @keyframes fadeout {
+            from { bottom: 28px; opacity: 1; }
+            to { bottom: 10px; opacity: 0; }
         }
 
-        .section h2 {
-            font-size: 30px;
-            color: #17345d;
-            margin-bottom: 12px;
-        }
-
-        .subtitle {
-            color: #718096;
-            margin-bottom: 38px;
-        }
-
+        .section { padding: 75px 8%; text-align: center; }
+        .section h2 { font-size: 30px; color: var(--text-primary); margin-bottom: 12px; }
+        .subtitle { color: var(--text-secondary); margin-bottom: 38px; }
         .features {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -139,57 +227,31 @@
             max-width: 1100px;
             margin: auto;
         }
-
         .card {
-            background: white;
+            background: var(--bg-card);
             padding: 30px 24px;
-            border: 1px solid #e6edf6;
+            border: 1px solid var(--border-color);
             border-radius: 14px;
             text-align: left;
-            box-shadow: 0 5px 20px rgba(30, 60, 100, .04);
+            box-shadow: 0 5px 20px rgba(30,60,100,.04);
             transition: .2s;
         }
-
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 28px rgba(30, 60, 100, .09);
+            box-shadow: 0 12px 28px rgba(30,60,100,.09);
         }
+        .icon { font-size: 30px; margin-bottom: 17px; }
+        .card h3 { color: var(--text-primary); font-size: 18px; margin-bottom: 10px; }
+        .card p { font-size: 14px; line-height: 1.7; color: var(--text-secondary); }
 
-        .icon {
-            font-size: 30px;
-            margin-bottom: 17px;
-        }
-
-        .card h3 {
-            color: #1d3b65;
-            font-size: 18px;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            font-size: 14px;
-            line-height: 1.7;
-            color: #718096;
-        }
-
-        .info {
-            padding: 55px 20px;
-            background: #edf4fd;
-            text-align: center;
-        }
-
-        .info h2 {
-            color: #17345d;
-            margin-bottom: 12px;
-        }
-
+        .info { padding: 55px 20px; background: var(--bg-info); text-align: center; }
+        .info h2 { color: var(--text-primary); margin-bottom: 12px; }
         .info p {
-            color: #64748b;
+            color: var(--text-secondary);
             max-width: 650px;
             margin: auto;
             line-height: 1.8;
         }
-
         .footer {
             padding: 25px 15px;
             text-align: center;
@@ -198,138 +260,150 @@
             font-size: 13px;
             line-height: 1.9;
         }
+        #root { position: relative; z-index: 999; }
 
-        #root {
-            position: relative;
-            z-index: 999;
-        }
-
-        @media(max-width: 750px) {
-            .navbar {
-                padding: 0 5%;
-            }
-
-            .features {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                padding: 75px 20px;
-            }
-
-            .section {
-                padding: 55px 6%;
-            }
-
-            #custom-chat-box {
-                height: 500px;
-                top: 78px;
-            }
+        @media (max-width: 750px) {
+            .navbar { padding: 12px 5%; }
+            .nav-label { display: none; }
+            .features { grid-template-columns: 1fr; }
+            .hero { padding: 70px 18px; }
+            .section { padding: 55px 6%; }
         }
     </style>
 </head>
 
 <body>
-
     <nav class="navbar">
         <div class="logo">🎓 LearnEasy <span>AI</span></div>
-        <div class="nav-label">Smart Study Assistant</div>
+        <div class="nav-right">
+            <span class="nav-label">Smart Study Assistant</span>
+            <button id="theme-toggle" type="button">🌙 Dark</button>
+        </div>
     </nav>
 
-    <section class="hero">
-        <div class="tag">✦ AI-Powered Learning Assistant</div>
+    <main>
+        <section class="hero">
+            <div class="tag">✦ AI-Powered Learning Assistant</div>
+            <h1>Make Learning<br><span>Simple &amp; Smarter.</span></h1>
+            <p>
+                Understand complex academic topics with simple explanations,
+                programming examples, important notes and exam-focused
+                practice questions — all with the help of AI.
+            </p>
 
-        <h1>
-            Make Learning<br>
-            <span>Simple & Smarter.</span>
-        </h1>
-
-        <p>
-            Understand complex academic topics with simple explanations,
-            programming examples, important notes and exam-focused
-            practice questions — all with the help of AI.
-        </p>
-
-        <div class="ai-btn-wrapper">
-            <button id="toggle-ai-btn">💬 Open AI Study Assistant</button>
-        </div>
-    </section>
-
-    <!-- Top-Center AI Assistant Box -->
-    <div id="custom-chat-box"></div>
-
-    <section class="section">
-        <h2>Learn Better with LearnEasy AI</h2>
-
-        <p class="subtitle">
-            Everything you need to make studying easier.
-        </p>
-
-        <div class="features">
-
-            <div class="card">
-                <div class="icon">📚</div>
-                <h3>Simple Explanations</h3>
-                <p>
-                    Convert difficult academic concepts into
-                    easy-to-understand explanations.
-                </p>
+            <div class="ai-btn-wrapper">
+                <button id="open-ai-btn" type="button">💬 Launch Fullscreen AI Assistant</button>
             </div>
 
-            <div class="card">
-                <div class="icon">💻</div>
-                <h3>Programming Assistance</h3>
-                <p>
-                    Understand programming concepts through
-                    simple code examples and explanations.
-                </p>
+            <div class="quick-prompts">
+                <div class="quick-prompts-label">Try asking right away (Click to copy &amp; open AI):</div>
+                <div class="prompt-chips">
+                    <button class="chip" type="button" data-prompt="Explain Python Recursion">🐍 Explain Python Recursion</button>
+                    <button class="chip" type="button" data-prompt="Give me 5 MCQs on DBMS with answers and explanations.">📝 5 MCQs on DBMS</button>
+                    <button class="chip" type="button" data-prompt="Prepare quick OOPs revision notes with simple examples.">⚡ OOPs Revision Notes</button>
+                    <button class="chip" type="button" data-prompt="Explain Big-O Complexity with simple examples.">📊 Big-O Complexity</button>
+                </div>
             </div>
+        </section>
 
-            <div class="card">
-                <div class="icon">🎯</div>
-                <h3>Exam Preparation</h3>
-                <p>
-                    Prepare with important key points,
-                    quick revision notes and practice MCQs.
-                </p>
+        <section class="section">
+            <h2>Learn Better with LearnEasy AI</h2>
+            <p class="subtitle">Everything you need to make studying easier.</p>
+
+            <div class="features">
+                <article class="card">
+                    <div class="icon">📚</div>
+                    <h3>Simple Explanations</h3>
+                    <p>Convert difficult academic concepts into easy-to-understand explanations.</p>
+                </article>
+                <article class="card">
+                    <div class="icon">💻</div>
+                    <h3>Programming Assistance</h3>
+                    <p>Understand programming concepts through simple code examples and explanations.</p>
+                </article>
+                <article class="card">
+                    <div class="icon">🎯</div>
+                    <h3>Exam Preparation</h3>
+                    <p>Prepare with important key points, quick revision notes and practice MCQs.</p>
+                </article>
             </div>
+        </section>
 
-        </div>
-    </section>
-
-    <section class="info">
-        <h2>Your Personal Study Companion</h2>
-        <p>
-            Whether you are learning a new programming language
-            or preparing for college examinations, LearnEasy AI
-            helps you understand topics one step at a time.
-            Start a conversation using the AI Study Assistant button
-            at the top.
-        </p>
-    </section>
+        <section class="info">
+            <h2>Your Personal Study Companion</h2>
+            <p>
+                Whether you are learning a new programming language or preparing
+                for college examinations, LearnEasy AI helps you understand topics
+                one step at a time. Click the Launch AI Assistant button above to start studying.
+            </p>
+        </section>
+    </main>
 
     <footer class="footer">
-        <p><strong>LearnEasy AI – Smart Study Assistant</strong></p>
-        <p>Powered by IBM watsonx Orchestrate</p>
-        <p>© 2026 LearnEasy AI. All rights reserved.</p>
+        <strong>LearnEasy AI – Smart Study Assistant</strong><br>
+        Powered by IBM watsonx Orchestrate<br>
+        © 2026 LearnEasy AI. All rights reserved.
     </footer>
 
+    <div id="fullscreen-wrapper" aria-hidden="true">
+        <div class="chat-topbar">
+            <div class="chat-topbar-title">🎓 LearnEasy AI — Study Mode</div>
+            <button id="close-ai-btn" type="button">← Back to Website</button>
+        </div>
+        <div id="custom-chat-box"></div>
+    </div>
+
     <div id="root"></div>
+    <div id="toast" role="status" aria-live="polite">📋 Prompt copied! Paste (Ctrl+V) in chat to ask.</div>
 
-       <script>
+    <script>
+        const fullscreenWrapper = document.getElementById("fullscreen-wrapper");
         const chatBox = document.getElementById("custom-chat-box");
-        const toggleBtn = document.getElementById("toggle-ai-btn");
+        const openBtn = document.getElementById("open-ai-btn");
+        const closeBtn = document.getElementById("close-ai-btn");
+        const themeToggle = document.getElementById("theme-toggle");
+        const toast = document.getElementById("toast");
 
-        toggleBtn.addEventListener("click", () => {
-            if (chatBox.style.display === "none" || chatBox.style.display === "") {
-                chatBox.style.display = "block";
-                toggleBtn.innerText = "✖ Close AI Assistant";
-            } else {
-                chatBox.style.display = "none";
-                toggleBtn.innerText = "💬 Open AI Study Assistant";
-            }
+        function openChat() {
+            fullscreenWrapper.style.display = "flex";
+            fullscreenWrapper.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeChat() {
+            fullscreenWrapper.style.display = "none";
+            fullscreenWrapper.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        openBtn.addEventListener("click", openChat);
+        closeBtn.addEventListener("click", closeChat);
+
+        document.querySelectorAll(".chip").forEach((chip) => {
+            chip.addEventListener("click", async () => {
+                const promptText = chip.getAttribute("data-prompt");
+
+                try {
+                    await navigator.clipboard.writeText(promptText);
+                    toast.textContent = "📋 Prompt copied! Paste (Ctrl+V) in chat to ask.";
+                } catch (error) {
+                    toast.textContent = "AI assistant opened. Copy the prompt if needed: " + promptText;
+                }
+
+                openChat();
+                toast.classList.add("show");
+                window.setTimeout(() => toast.classList.remove("show"), 3500);
+            });
         });
 
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            themeToggle.textContent = document.body.classList.contains("dark-mode")
+                ? "☀️ Light"
+                : "🌙 Dark";
+        });
+
+        // IBM watsonx Orchestrate embed configuration
         window.wxOConfiguration = {
             orchestrationID: "d4adf8e00892476eab9d510c3d9bf464_4bd7f2b3-cbfe-4e6b-bb7e-b78bdeafdb25",
             hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
@@ -348,14 +422,18 @@
         };
 
         const script = document.createElement("script");
-        script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+        script.src = window.wxOConfiguration.hostURL + "/wxochat/wxoLoader.js?embed=true";
         script.onload = function () {
-            wxoLoader.init();
+            if (window.wxoLoader && typeof window.wxoLoader.init === "function") {
+                window.wxoLoader.init();
+            } else {
+                console.error("IBM watsonx Orchestrate loader did not initialize.");
+            }
+        };
+        script.onerror = function () {
+            console.error("Could not load the IBM watsonx Orchestrate chat script.");
         };
         document.head.appendChild(script);
     </script>
-
-
 </body>
-
 </html>
