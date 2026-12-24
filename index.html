@@ -46,7 +46,7 @@
         }
 
         .hero {
-            padding: 100px 20px 95px;
+            padding: 90px 20px 85px;
             text-align: center;
             background: linear-gradient(135deg, #edf5ff, #f8fbff, #eef4ff);
         }
@@ -79,6 +79,45 @@
             color: #64748b;
             font-size: 17px;
             line-height: 1.8;
+        }
+
+        .ai-btn-wrapper {
+            margin-top: 32px;
+        }
+
+        #toggle-ai-btn {
+            background: #3478db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(52, 120, 219, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        #toggle-ai-btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        #custom-chat-box {
+            display: none;
+            position: fixed;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 480px;
+            height: 550px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+            z-index: 9999;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
         }
 
         .section {
@@ -185,6 +224,11 @@
             .section {
                 padding: 55px 6%;
             }
+
+            #custom-chat-box {
+                height: 500px;
+                top: 78px;
+            }
         }
     </style>
 </head>
@@ -209,7 +253,14 @@
             programming examples, important notes and exam-focused
             practice questions — all with the help of AI.
         </p>
+
+        <div class="ai-btn-wrapper">
+            <button id="toggle-ai-btn">💬 Open AI Study Assistant</button>
+        </div>
     </section>
+
+    <!-- Top-Center AI Assistant Box -->
+    <div id="custom-chat-box"></div>
 
     <section class="section">
         <h2>Learn Better with LearnEasy AI</h2>
@@ -256,8 +307,8 @@
             Whether you are learning a new programming language
             or preparing for college examinations, LearnEasy AI
             helps you understand topics one step at a time.
-            Start a conversation using the AI chat button
-            at the bottom-right corner.
+            Start a conversation using the AI Study Assistant button
+            at the top.
         </p>
     </section>
 
@@ -270,26 +321,40 @@
     <div id="root"></div>
 
     <script>
+        const chatBox = document.getElementById("custom-chat-box");
+        const toggleBtn = document.getElementById("toggle-ai-btn");
+
+        toggleBtn.addEventListener("click", () => {
+            if (chatBox.style.display === "none" || chatBox.style.display === "") {
+                chatBox.style.display = "block";
+                toggleBtn.innerText = "✖ Close AI Assistant";
+            } else {
+                chatBox.style.display = "none";
+                toggleBtn.innerText = "💬 Open AI Study Assistant";
+            }
+        });
+
         window.wxOConfiguration = {
             orchestrationID: "d4adf8e00892476eab9d510c3d9bf464_4bd7f2b3-cbfe-4e6b-bb7e-b78bdeafdb25",
-            hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+            hostURL: "https://ibm.com",
             rootElementID: "root",
             deploymentPlatform: "ibmcloud",
             crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/d4adf8e00892476eab9d510c3d9bf464:4bd7f2b3-cbfe-4e6b-bb7e-b78bdeafdb25::",
+            showLauncher: false,
             chatOptions: {
                 agentId: "9d6933ed-69e3-4ca1-9cc9-9c33e6d63d7e"
+            },
+            layout: {
+                form: "custom",
+                customElement: chatBox
             }
         };
 
         const script = document.createElement("script");
-
-        script.src =
-            `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
-
+        script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
         script.onload = function () {
             wxoLoader.init();
         };
-
         document.head.appendChild(script);
     </script>
 
